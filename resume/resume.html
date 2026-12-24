@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Raghav Sathishmohan, résumé</title>
+<style>
+@page { size: Letter; margin: 0.5in 0.6in; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font: 9.6pt/1.36 Helvetica, Arial, sans-serif; color: #111a2b; }
+h1 { font-size: 20pt; line-height: 1.1; letter-spacing: -0.01em; }
+.role { font-size: 10.5pt; margin: 2pt 0 3pt; }
+a { color: inherit; text-decoration: none; }
+h2 { font-size: 10.5pt; color: #1c4fc4; border-bottom: 0.75pt solid #9fb2d2; margin: 8.5pt 0 4pt; padding-bottom: 1.5pt; }
+.row { display: flex; justify-content: space-between; gap: 12pt; font-weight: bold; margin-top: 4.5pt; }
+.row span:last-child { font-weight: normal; white-space: nowrap; }
+ul { padding-left: 12pt; }
+li { margin-top: 1.2pt; }
+</style>
+</head>
+<body>
+<h1>Raghav Sathishmohan</h1>
+<p class="role">AI and Data Engineering | Computer Science, May 2027</p>
+<p>Plainsboro, NJ | <a href="mailto:raghavsathishmohan@gmail.com">raghavsathishmohan@gmail.com</a><span id="phone"></span> | <a href="https://linkedin.com/in/raghavsathishmohan">linkedin.com/in/raghavsathishmohan</a><br><a href="https://github.com/RaghavSathishmohan">github.com/RaghavSathishmohan</a> | <a href="https://www.raghavsathishmohan.com">raghavsathishmohan.com</a></p>
+
+<h2>Summary</h2>
+<p>Rutgers Computer Science student graduating May 2027, building AI and data systems with clear controls: human approval, audit logs and source-checked document extraction. Interested in applying this work in financial services, particularly private credit and the wider private markets.</p>
+
+<h2>Education and certification</h2>
+<div class="row"><span>Rutgers University, B.S. Computer Science</span><span>Expected May 2027</span></div>
+<p>Coursework: Introduction to AI, Design and Analysis of Computer Algorithms, Internet Technology, AI Concepts &amp; Strategies (certificate)</p>
+<div class="row"><span>Google Data Analytics certificate</span><span>Spring 2024</span></div>
+
+<h2>Technical skills</h2>
+<p><b>Data:</b> SQL, PostgreSQL, Python, R, Supabase, Prisma, pgvector, SQLite, document extraction, CSV pipelines</p>
+<p><b>AI:</b> Claude API, agent tool use, model routing, prompt engineering, RAG, evaluations, n8n</p>
+<p><b>Controls:</b> Guardrails, human approval, audit logging, prompt injection mitigation, row-level security, WebAuthn</p>
+<p><b>Software:</b> TypeScript, JavaScript, Java, C, Next.js, React, Node.js, Vitest, Playwright, GitHub Actions, Git, Vercel</p>
+
+<h2>Projects</h2>
+<div class="row"><span>Athena, personal AI assistant</span><span>Oct 2026 – Present</span></div>
+<ul>
+<li>Built a voice and chat assistant with 60+ tools that routes each request to a light, standard or deep model using the Claude API.</li>
+<li>Added passkey approval for sensitive actions, an audit log of every tool call, and labels on outside content to reduce prompt injection risk.</li>
+<li>Designed the PostgreSQL data model, including vector-based memory and per-turn token, duration and cost tracking.</li>
+<li>Delivered 180+ merged pull requests with 700+ test files, a 29-case evaluation suite, and automated deployment with health-check rollback.</li>
+</ul>
+<div class="row"><span>AgentDesk, AI workflow assistant for real estate agents</span><span>Oct 2026 – Present</span></div>
+<ul>
+<li>Built rule-based extraction that turns contracts into deadlines, keeps only items with a word-for-word source quote, and flags unclear dates for review.</li>
+<li>Used the Claude API to draft replies, with every draft checked against federal, Texas and New Jersey fair-housing rules.</li>
+<li>Isolated each agent's data with PostgreSQL row-level security, covered by unit and end-to-end tests.</li>
+</ul>
+
+<h2>Earlier projects (no longer active)</h2>
+<div class="row"><span>LeadFast, AI lead-response platform</span><span>Apr 2026 – May 2026</span></div>
+<ul><li>Used an LLM and n8n to turn unstructured customer inquiries into structured records, with retries, rate limiting, health checks and Stripe billing.</li></ul>
+<div class="row"><span>StorePilot, retail inventory platform</span><span>Jan 2026 – Apr 2026</span></div>
+<ul><li>Built bulk CSV imports of products and sales into PostgreSQL, with role-based access and row-level security across multiple stores.</li></ul>
+
+<h2>Experience</h2>
+<div class="row"><span>Program Operations Coordinator, Plainsboro Recreation &amp; Community Services</span><span>Summers 2024 and 2025</span></div>
+<ul>
+<li>Supervised and mentored 10+ seasonal staff across programs serving 500+ participants.</li>
+<li>Planned schedules and resources across concurrent programs, and used operational data to find and fix bottlenecks.</li>
+</ul>
+</body>
+</html>

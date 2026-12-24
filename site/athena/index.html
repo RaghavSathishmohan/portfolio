@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Athena case study, Raghav Sathishmohan</title>
+  <meta name="description" content="How Athena, a personal AI assistant, routes requests between models, asks for approval, and records every tool call.">
+  <link rel="canonical" href="https://www.raghavsathishmohan.com/athena/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Athena: an AI assistant that asks before it acts">
+  <meta property="og:description" content="Model routing, passkey approval, an audit log and evaluations.">
+  <meta property="og:url" content="https://www.raghavsathishmohan.com/athena/">
+  <meta property="og:image" content="https://www.raghavsathishmohan.com/social.png">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="site-header wrap">
+    <a class="name" href="/">Raghav Sathishmohan</a>
+    <nav aria-label="Main">
+      <a href="/#projects">Projects</a>
+      <a href="/#experience">Experience</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="content" class="wrap">
+    <div class="case-hero">
+      <h1>Athena, an AI assistant that asks before it acts</h1>
+      <p>An assistant is only useful if it can do things, like send email or change a calendar. That is also what makes it risky. I built Athena to be useful without being trusted blindly.</p>
+      <p class="soft">October 2026 to present. TypeScript, Next.js, PostgreSQL, Prisma, Claude API.</p>
+    </div>
+
+    <section class="split">
+      <h2>Sending each request to the right model</h2>
+      <div>
+        <p>A small model reads each request first and suggests a light, standard or deep model. Quick questions stay cheap, and harder ones get more reasoning.</p>
+        <p>The code has the final say. A request that could send, delete or change something never runs on the light model. If the small model fails, simple rules take over, so a routing problem never blocks the answer.</p>
+      </div>
+    </section>
+
+    <section class="split">
+      <h2>Controls around every action</h2>
+      <dl class="facts">
+        <div><dt>Approval</dt><dd>Actions that send, delete or spend wait for me to approve them with a passkey, such as Touch ID.</dd></div>
+        <div><dt>Outside content</dt><dd>Emails, files and web pages can hide instructions meant for the AI, so their text is labelled. After reading any, Athena needs my approval to open a link it wrote itself, because that link could carry private data out.</dd></div>
+        <div><dt>Audit log</dt><dd>Every tool call is saved with its outcome and duration.</dd></div>
+      </dl>
+    </section>
+
+    <section class="split">
+      <h2>The data behind it</h2>
+      <div>
+        <p>Athena runs on PostgreSQL. Long-term memories are stored with vector embeddings, so it can recall them by meaning. Each turn also saves its model, token counts, duration and estimated cost, which shows me where the money goes.</p>
+        <figure class="panel">
+          <figcaption>What audit log records look like. These rows are invented.</figcaption>
+          <div class="scroll" tabindex="0" role="region" aria-label="Example audit log">
+            <table>
+              <thead><tr><th scope="col">Action</th><th scope="col">Outcome</th><th scope="col">Duration</th></tr></thead>
+              <tbody>
+                <tr><td>calendar_list_events</td><td>success</td><td>412 ms</td></tr>
+                <tr><td>email_send</td><td>denied</td><td>none, never ran</td></tr>
+                <tr><td>read_page</td><td>error</td><td>8,004 ms</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <section class="split">
+      <h2>How I know it works</h2>
+      <div>
+        <p>An evaluation suite of 29 requests runs through the real system. Each case checks which tools were used, which were avoided, and what the answer had to include. I used the same suite to compare model routing with sending everything to the largest model.</p>
+        <p>Around it are more than 700 test files and 180 merged pull requests. New versions deploy automatically and roll back if a health check fails.</p>
+        <p>The code is private because Athena works with my own email and calendar. I'm happy to walk through it in a conversation.</p>
+      </div>
+    </section>
+
+    <section><p><a href="/agentdesk/">Next: the AgentDesk case study</a></p></section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap contact-links">
+      <a href="mailto:raghavsathishmohan@gmail.com">raghavsathishmohan@gmail.com</a>
+      <a href="https://linkedin.com/in/raghavsathishmohan">LinkedIn</a>
+      <a href="/raghav-sathishmohan-resume.pdf">Download résumé</a>
+    </div>
+  </footer>
+</body>
+</html>
