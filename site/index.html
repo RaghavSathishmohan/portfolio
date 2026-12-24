@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Raghav Sathishmohan, AI and data engineer</title>
+  <meta name="description" content="Rutgers computer science student graduating in May 2027. AI and data engineering projects, with an interest in private credit.">
+  <link rel="canonical" href="https://www.raghavsathishmohan.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Raghav Sathishmohan, AI and data engineer">
+  <meta property="og:description" content="AI systems that show their work and ask before they act. Interested in private credit.">
+  <meta property="og:url" content="https://www.raghavsathishmohan.com/">
+  <meta property="og:image" content="https://www.raghavsathishmohan.com/social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/flow.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="site-header wrap">
+    <a class="name" href="/">Raghav Sathishmohan</a>
+    <nav aria-label="Main">
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="content" class="wrap">
+    <div class="hero">
+      <h1>AI and data engineer, interested in private credit</h1>
+      <div>
+        <p>I study computer science at Rutgers and graduate in May 2027. I build AI systems that show their work and ask before they act.</p>
+        <a class="button" href="/raghav-sathishmohan-resume.pdf">Download résumé</a>
+      </div>
+    </div>
+
+    <div class="flow-panel">
+      <h2>What happens when you ask Athena, my AI assistant, to send an email</h2>
+      <ol class="flow">
+        <li><h3>Request</h3><p>You ask by voice or text. Anything that comes from outside, such as an email or a web page, is labelled so hidden instructions are easier to resist.</p></li>
+        <li><h3>Route to a model</h3><p>A small, fast model reads the request and picks a light, standard or deep model. Anything that sends or deletes never runs on the light one.</p></li>
+        <li><h3>Choose a tool</h3><p>The chosen model works with more than 60 tools, including email, calendar, tasks and web research.</p></li>
+        <li class="gate"><h3>Human approval</h3><p>Actions that send, delete or spend stop here until I approve them with a passkey.</p></li>
+        <li><h3>Audit log</h3><p>Every tool call is recorded in PostgreSQL with its outcome and how long it took, so there is a trail of what ran.</p></li>
+      </ol>
+      <p class="flow-note" aria-live="polite" hidden></p>
+    </div>
+
+    <section id="projects">
+      <h2>Projects</h2>
+      <div class="pair">
+        <article>
+          <h3 class="major">Athena</h3>
+          <p>A personal AI assistant I use every day. It chooses the right model for each request, asks before it acts, and records what it did.</p>
+          <a href="/athena/">Read the Athena case study</a>
+        </article>
+        <article>
+          <h3 class="major">AgentDesk</h3>
+          <p>A workflow assistant for real estate agents. It pulls deadlines out of contracts with the source sentence attached, and checks every draft against fair-housing rules.</p>
+          <a href="/agentdesk/">Read the AgentDesk case study</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="credit" class="split">
+      <h2>Why private credit</h2>
+      <div>
+        <p>Private credit runs on documents: credit agreements, compliance certificates and borrower financials that rarely arrive in the same format. Turning documents into data people can trust is the work I enjoy most.</p>
+        <p>In AgentDesk, every deadline pulled from a contract has to quote its source. I want to bring that discipline to lending data.</p>
+      </div>
+    </section>
+
+    <section id="earlier">
+      <h2>Earlier projects</h2>
+      <p>These are no longer active, but they shaped how I build.</p>
+      <div class="pair panel">
+        <article>
+          <h3>StorePilot</h3>
+          <p class="soft">January to April 2026</p>
+          <p>An inventory platform for convenience stores, with bulk CSV imports of products and sales into PostgreSQL.</p>
+          <p>What I learned: my first access rules checked themselves in an endless loop. I now design who can see which data before I build the screens.</p>
+          <a href="https://github.com/RaghavSathishmohan/StorePilotRebuild">View the StorePilot code</a>
+        </article>
+        <article>
+          <h3>LeadFast</h3>
+          <p class="soft">April to May 2026</p>
+          <p>A lead-response tool for contractors that used an AI model to turn free-form inquiries into structured records.</p>
+          <p>What I learned: outside services fail. Retries, rate limits and health checks mattered as much as the AI.</p>
+          <a href="https://github.com/RaghavSathishmohan/leadfast">View the LeadFast code</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="experience" class="split">
+      <h2>Experience and education</h2>
+      <dl class="facts">
+        <div>
+          <dt>Program operations coordinator, Plainsboro Recreation</dt>
+          <dd class="soft">Summers 2024 and 2025</dd>
+          <dd>Supervised and mentored more than 10 seasonal staff, and ran scheduling and resources for programs serving over 500 participants.</dd>
+        </div>
+        <div>
+          <dt>B.S. Computer Science, Rutgers University</dt>
+          <dd class="soft">Expected May 2027</dd>
+          <dd>Introduction to AI, Design and Analysis of Computer Algorithms, Internet Technology.</dd>
+        </div>
+        <div>
+          <dt>Google Data Analytics certificate</dt>
+          <dd class="soft">Spring 2024</dd>
+          <dd>SQL, R, spreadsheets, data cleaning and dashboards.</dd>
+        </div>
+        <div>
+          <dt>Skills</dt>
+          <dd>Data: SQL, PostgreSQL, Python, R, Supabase, Prisma, pgvector.</dd>
+          <dd>AI: Claude API, tool use, model routing, retrieval, evaluations, guardrails.</dd>
+          <dd>Software: TypeScript, Next.js, Playwright, Vitest, GitHub Actions.</dd>
+        </div>
+      </dl>
+    </section>
+  </main>
+
+  <footer id="contact" class="site-footer">
+    <div class="wrap">
+      <h2>Contact</h2>
+      <p>I'm looking for a full-time AI or data engineering role starting in May 2027.</p>
+      <div class="contact-links">
+        <a href="mailto:raghavsathishmohan@gmail.com">raghavsathishmohan@gmail.com</a>
+        <a href="https://linkedin.com/in/raghavsathishmohan">LinkedIn</a>
+        <a href="https://github.com/RaghavSathishmohan">GitHub</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AgentDesk case study, Raghav Sathishmohan</title>
+  <meta name="description" content="How AgentDesk turns contracts into deadlines with a source quote, and checks AI drafts against fair-housing rules.">
+  <link rel="canonical" href="https://www.raghavsathishmohan.com/agentdesk/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="AgentDesk: contract data that quotes its source">
+  <meta property="og:description" content="Document extraction, rule checks on AI drafts, and data isolation for real estate agents.">
+  <meta property="og:url" content="https://www.raghavsathishmohan.com/agentdesk/">
+  <meta property="og:image" content="https://www.raghavsathishmohan.com/social.png">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="site-header wrap">
+    <a class="name" href="/">Raghav Sathishmohan</a>
+    <nav aria-label="Main">
+      <a href="/#projects">Projects</a>
+      <a href="/#experience">Experience</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="content" class="wrap">
+    <div class="case-hero">
+      <h1>AgentDesk, contract data that quotes its source</h1>
+      <p>Real estate agents answer leads between showings and track deadlines buried in contracts. A missed date or a careless sentence can cost them. AgentDesk handles the routine work and shows where each deadline came from.</p>
+      <p class="soft">October 2026 to present. TypeScript, Next.js, Supabase, PostgreSQL, Claude API.</p>
+    </div>
+
+    <section class="split">
+      <h2>From contract to data</h2>
+      <div>
+        <p>Every deadline must come with a quote found word for word in the contract. If the quote can't be found, the item is dropped. If a date is relative or unclear, it is flagged for a person instead of guessed.</p>
+        <p>I wrote this step as rules rather than an AI prompt. The same contract always gives the same result, and each result can be traced to a sentence.</p>
+        <figure class="panel">
+          <figcaption>Real output from the extractor, run on an invented contract.</figcaption>
+          <p class="contract"><mark>The closing shall take place on or before December 15, 2026.</mark> <mark>Buyer must complete the home inspection by November 20, 2026.</mark> <mark class="unsure">The appraisal must be completed within 10 days after acceptance.</mark></p>
+          <div class="scroll" tabindex="0" role="region" aria-label="Extracted deadlines">
+            <table>
+              <thead><tr><th scope="col">Item</th><th scope="col">Due</th><th scope="col">Result</th></tr></thead>
+              <tbody>
+                <tr><td>Closing</td><td>2026-12-15</td><td>Kept with its quote</td></tr>
+                <tr><td>Inspection</td><td>2026-11-20</td><td>Kept with its quote</td></tr>
+                <tr><td>Appraisal sentence</td><td>No fixed date</td><td>Flagged for a person</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <section class="split">
+      <h2>Checking what the AI writes</h2>
+      <div>
+        <p>Claude drafts replies and listing copy, but its output is never trusted by default. Each draft goes through the same rule checks as everything else, covering fair-housing language, price guarantees, and legal or lending advice.</p>
+        <p>Rules are layered: a nationwide base, then Texas, New Jersey and Austin. Where they disagree, the strictest one wins.</p>
+      </div>
+    </section>
+
+    <section class="split">
+      <h2>Keeping each agent's data separate</h2>
+      <div>
+        <p>Leads, messages, transactions, documents and extracted items live in PostgreSQL. Row-level security is enforced by the database itself, so an agent can only reach their own rows even if the application code has a bug.</p>
+      </div>
+    </section>
+
+    <section class="split">
+      <h2>Why it matters for lending</h2>
+      <div>
+        <p>A credit agreement has the same problem at a larger scale: dates, thresholds and obligations spread across long documents. A number is only useful if someone can check where it came from.</p>
+        <p><a href="https://agentdesk-liard.vercel.app">Visit the AgentDesk site</a></p>
+      </div>
+    </section>
+
+    <section><p><a href="/athena/">Next: the Athena case study</a></p></section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap contact-links">
+      <a href="mailto:raghavsathishmohan@gmail.com">raghavsathishmohan@gmail.com</a>
+      <a href="https://linkedin.com/in/raghavsathishmohan">LinkedIn</a>
+      <a href="/raghav-sathishmohan-resume.pdf">Download résumé</a>
+    </div>
+  </footer>
+</body>
+</html>
